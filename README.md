@@ -2,7 +2,7 @@
 
 Vimのファイルバッファの末尾に薄い灰色で "[EOF]" マークを表示するだけのプラグインです。
 
-textprop を使用しており、Vim 8.1+ で動作します。
+Vim 9.0.1301 以上（+textprop）が必要です。最終行の下に仮想テキストを表示するため、バッファの行数や保存内容は変わりません。
 
 ## インストール
 
@@ -26,9 +26,11 @@ Plug 'msfukui/vim-eof-marker-plugin'
 
 ## 使用方法
 
-プラグインをインストールすると、自動的にすべてのバッファでEOFマーカーが表示されます。
+通常のファイルと無名バッファで自動表示されます。ヘルプや端末などの特殊バッファは対象外です。
 
 ### コマンド
+
+各コマンドは現在のバッファにだけ作用します。保存やバッファの切り替え後も表示状態を維持します。
 
 - `:EofMarkerToggle` - EOFマーカーの表示/非表示を切り替え
 - `:EofMarkerShow` - EOFマーカーを表示
@@ -36,7 +38,7 @@ Plug 'msfukui/vim-eof-marker-plugin'
 
 ## 設定
 
-### プラグインの有効/無効
+### バッファの初期表示
 
 ```vim
 let g:eof_marker_enabled = 1  " 有効（デフォルト）
@@ -94,7 +96,7 @@ vim-eof-plugin/
 │   └── eof_marker.vim          # 自動読み込み関数
 ├── test/
 │   ├── .themisrc               # themis設定ファイル
-│   └── eof_marker.vimspec      # vim-themisテストスペック
+│   └── eof_marker.vim      # vim-themisテストスペック
 ├── doc/
 │   └── eof_marker.txt          # ヘルプドキュメント
 ├── README.md                   # プロジェクト説明
