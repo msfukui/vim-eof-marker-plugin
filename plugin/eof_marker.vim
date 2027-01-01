@@ -3,6 +3,7 @@
 
 " プラグインの重複読み込み防止
 if exists('g:eof_marker_loaded') || &compatible
+      \ || !has('textprop') || !has('patch-9.0.1301')
   finish
 endif
 let g:eof_marker_loaded = 1
@@ -28,10 +29,8 @@ execute 'highlight default EofMarker ctermfg=' . g:eof_marker_highlight.ctermfg 
 " オートコマンドグループの定義
 augroup EofMarker
   autocmd!
-  autocmd BufReadPost,BufNewFile * call eof_marker#setup_buffer()
-  autocmd BufWritePre * call eof_marker#remove_eof_marker_before_save()
-  autocmd BufWritePost * call eof_marker#restore_eof_marker_after_save()
-  autocmd CursorMoved,CursorMovedI * call eof_marker#prevent_cursor_on_eof()
+  autocmd BufReadPost,BufNewFile,BufWinEnter,BufEnter * call eof_marker#setup_buffer()
+  autocmd TextChanged,TextChangedI,TextChangedP,InsertLeave * call eof_marker#refresh()
 augroup END
 
 " コマンドの定義
